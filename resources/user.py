@@ -42,8 +42,8 @@ class UserRegister(MethodView):
     def post(self, user_data):
 
         user = UserModel(
-            username=user_data["username"].lower(),
-            email=user_data["email"].lower(),
+            username=user_data["username"].strip().lower(),
+            email=user_data["email"].strip().lower(),
             password_hash=generate_password_hash(
                 user_data["password"], method="pbkdf2:sha256", salt_length=16
             ),
@@ -79,7 +79,7 @@ class UserLogin(MethodView):
     @blp.arguments(UserLoginSchema)
     def post(self, user_data):
         # check email first
-        username_email = user_data["username_email"]
+        username_email = user_data["username_email"].strip().lower()
         user = UserModel.query.filter_by(email=username_email).first()
 
         if not user:
@@ -130,6 +130,16 @@ class UserList(MethodView):
         if jwt["role"] != UserRole.ADMIN.value:
             abort(403, message="Access forbidden.")
         return UserModel.query.all()
+
+
+@blp.route("/users/me")
+class MyProfile(MethodView):
+
+    @jwt_required()
+    @blp.response(200, UserSchema)
+    def get(self):
+        user_id = get_jwt_identity()
+        return UserModel.query.get_or_404(user_id)
 
 
 @blp.route("/users/<uuid:user_id>")
