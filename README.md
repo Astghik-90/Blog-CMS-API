@@ -5,7 +5,7 @@ A Flask REST API application with JWT authentication and PostgreSQL database, co
 ## Tech Stack
 
 - **Backend**: Flask, Flask-Smorest, Flask-JWT-Extended
-- **Database**: PostgreSQL 
+- **Database**: PostgreSQL
 - **Authentication**: JWT tokens with role-based access
 - **Migration**: Flask-Migrate (Alembic)
 - **Containerization**: Docker & Docker Compose
@@ -29,6 +29,7 @@ A Flask REST API application with JWT authentication and PostgreSQL database, co
 ### Setup
 
 1. **Clone the repository**
+
    ```bash
    git clone <your-repo-url>
    cd "python api"
@@ -72,6 +73,7 @@ For detailed development instructions, database migrations, and troubleshooting,
 ## API Usage
 
 ### Register User
+
 ```bash
 curl -X POST http://localhost:5000/register \
   -H "Content-Type: application/json" \
@@ -79,6 +81,7 @@ curl -X POST http://localhost:5000/register \
 ```
 
 ### Login
+
 ```bash
 curl -X POST http://localhost:5000/login \
   -H "Content-Type: application/json" \
@@ -86,6 +89,7 @@ curl -X POST http://localhost:5000/login \
 ```
 
 ### Use Token
+
 ```bash
 curl -X POST http://localhost:5000/category \
   -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
@@ -94,6 +98,7 @@ curl -X POST http://localhost:5000/category \
 ```
 
 ### Basic Commands
+
 ```bash
 # View logs
 docker compose logs -f web
@@ -107,10 +112,10 @@ docker compose down -v && docker compose up --build
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `JWT_SECRET_KEY` | Secret key for JWT tokens |
-| `MAILGUN_API_KEY`| API key for Mailgun email service |
-| `MAILGUN_DOMAIN`| Domain name configured in Mailgun for sending emails |
-| `REDIS_URL`| Redis connection string for caching and background tasks | 
+| Variable          | Description                                              |
+| ----------------- | -------------------------------------------------------- |
+| `DATABASE_URL`    | PostgreSQL connection string                             |
+| `JWT_SECRET_KEY`  | Secret key for JWT tokens                                |
+| `MAILGUN_API_KEY` | API key for Mailgun email service                        |
+| `MAILGUN_DOMAIN`  | Domain name configured in Mailgun for sending emails     |
+| `REDIS_URL`       | Redis connection string for caching and background tasks |

@@ -1,4 +1,3 @@
-import uuid
 from flask import request
 from flask.views import MethodView
 from flask_smorest import Blueprint, abort
@@ -8,7 +7,7 @@ from db import db
 from models import PostModel, CategoryModel
 from schemas import PostResponseSchema, PostSchema
 from enums.roles import UserRole
-from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+from sqlalchemy.exc import SQLAlchemyError
 
 blp = Blueprint("Post", __name__, description="Operations on posts")
 

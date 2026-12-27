@@ -1,4 +1,3 @@
-from flask import request
 from flask.views import MethodView
 from enums.roles import UserRole
 from flask_smorest import Blueprint, abort

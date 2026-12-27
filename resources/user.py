@@ -1,7 +1,5 @@
 from datetime import timedelta
-import os
-import requests
-from flask import request, render_template, current_app
+from flask import request, current_app
 from flask.views import MethodView
 from flask_smorest import Blueprint, abort
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
